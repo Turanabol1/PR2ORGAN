@@ -1,0 +1,445 @@
+/* ============================================================
+   Система обліку донорів органів
+   Медичний стиль — Hospital Information System
+   ============================================================ */
+
+/* ─── Загальні ─── */
+.root {
+    -fx-font-family: 'Segoe UI', 'Arial', sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f0f4f8;
+}
+
+/* ─── Login ─── */
+.login-root {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d8e8;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,60,120,0.15), 24, 0, 0, 6);
+}
+.login-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #003d7a;
+}
+.login-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #5a7a9a;
+}
+
+/* ─── Top bar ─── */
+.top-bar {
+    -fx-background-color: #003d7a;
+    -fx-border-color: #002d5a;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0, 0, 3);
+}
+.app-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-graphic-text-gap: 8;
+}
+.user-label {
+    -fx-text-fill: #a8c8e8;
+    -fx-font-size: 12px;
+}
+.hospital-label {
+    -fx-text-fill: #7aaed0;
+    -fx-font-size: 11px;
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+    -fx-background-color: #1a5fa8;
+    -fx-border-color: #1450a0;
+    -fx-border-width: 0 1 0 0;
+}
+.sidebar-title {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7aaed0;
+    -fx-padding: 12 8 4 8;
+}
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #d0e8f8;
+    -fx-font-size: 13px;
+    -fx-padding: 10 16 10 16;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-background-radius: 0;
+    -fx-border-width: 0;
+    -fx-max-width: Infinity;
+    -fx-graphic-text-gap: 10;
+}
+.sidebar-btn:hover {
+    -fx-background-color: #1e6dbe;
+    -fx-text-fill: #ffffff;
+}
+.sidebar-btn-active {
+    -fx-background-color: #0d4f96;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #4a9fd8;
+    -fx-border-width: 0 0 0 3;
+    -fx-font-weight: bold;
+}
+.sidebar-separator {
+    -fx-background-color: #1450a0;
+    -fx-padding: 0;
+    -fx-pref-height: 1;
+}
+
+/* ─── Stat cards у sidebar ─── */
+.stat-mini-card {
+    -fx-background-color: #0d4f96;
+    -fx-background-radius: 4;
+    -fx-padding: 8 12 8 12;
+}
+.stat-mini-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+.stat-mini-label {
+    -fx-font-size: 10px;
+    -fx-text-fill: #90bce0;
+}
+
+/* ─── Main content area ─── */
+.content-area {
+    -fx-background-color: #f0f4f8;
+    -fx-padding: 0;
+}
+
+/* ─── Page header ─── */
+.page-header {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0dce8;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 20 14 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4, 0, 0, 2);
+}
+.page-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #003d7a;
+}
+.page-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7a9ab8;
+}
+.breadcrumb {
+    -fx-font-size: 11px;
+    -fx-text-fill: #5a7a9a;
+}
+
+/* ─── Action toolbar ─── */
+.action-toolbar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d0dce8;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 16 8 16;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+    -fx-background-color: #1a6fc4;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-border-color: #1560b0;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+    -fx-graphic-text-gap: 6;
+}
+.btn-primary:hover {
+    -fx-background-color: #1560b0;
+    -fx-effect: dropshadow(gaussian, rgba(0,80,180,0.3), 6, 0, 0, 2);
+}
+.btn-primary:pressed { -fx-background-color: #0d4f96; }
+
+.btn-success {
+    -fx-background-color: #1a8a4a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-border-color: #147a3e;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+}
+.btn-success:hover { -fx-background-color: #147a3e; }
+
+.btn-warning {
+    -fx-background-color: #d4780a;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+    -fx-border-color: #b86a08;
+}
+.btn-warning:hover { -fx-background-color: #b86a08; }
+
+.btn-danger {
+    -fx-background-color: #c0392b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-border-color: #a93226;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+}
+.btn-danger:hover { -fx-background-color: #a93226; }
+
+.btn-secondary {
+    -fx-background-color: #f0f4f8;
+    -fx-text-fill: #2c4a6a;
+    -fx-font-size: 12px;
+    -fx-background-radius: 3;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+    -fx-border-color: #b0c4d8;
+    -fx-border-radius: 3;
+    -fx-border-width: 1;
+}
+.btn-secondary:hover {
+    -fx-background-color: #e0e8f0;
+    -fx-border-color: #8aaac4;
+}
+
+.btn-icon {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3a6a9a;
+    -fx-font-size: 16px;
+    -fx-padding: 4 8 4 8;
+    -fx-cursor: hand;
+    -fx-background-radius: 3;
+}
+.btn-icon:hover { -fx-background-color: #e0e8f0; }
+
+/* ─── Search bar ─── */
+.search-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b0c4d8;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12px;
+    -fx-pref-height: 32;
+}
+.search-bar:focused {
+    -fx-border-color: #1a6fc4;
+    -fx-effect: dropshadow(gaussian, rgba(26,111,196,0.2), 6, 0, 0, 0);
+}
+
+/* ─── Table ─── */
+.medical-table {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d8e8;
+    -fx-border-radius: 0;
+    -fx-border-width: 1;
+    -fx-table-cell-border-color: #e0eaf4;
+}
+.medical-table .column-header {
+    -fx-background-color: #e8f0f8;
+    -fx-border-color: #c8d8e8;
+    -fx-border-width: 0 1 1 0;
+    -fx-padding: 8 10 8 10;
+}
+.medical-table .column-header .label {
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: #003d7a;
+}
+.medical-table .column-header-background {
+    -fx-background-color: #e8f0f8;
+}
+.medical-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #eef4fa transparent;
+    -fx-border-width: 1;
+    -fx-cell-size: 34px;
+}
+.medical-table .table-row-cell:odd {
+    -fx-background-color: #f8fbff;
+}
+.medical-table .table-row-cell:selected {
+    -fx-background-color: #d0e4f8;
+    -fx-border-color: #a0c4e8;
+}
+.medical-table .table-row-cell:hover {
+    -fx-background-color: #e8f4ff;
+}
+.medical-table .table-cell {
+    -fx-padding: 6 10 6 10;
+    -fx-text-fill: #1a2a3a;
+    -fx-font-size: 12px;
+}
+
+/* ─── Form fields ─── */
+.form-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d8e8;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 16;
+}
+.field-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a6a8a;
+}
+.required-mark {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: bold;
+}
+.text-field, .text-field:focused,
+.combo-box, .date-picker .text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b0c4d8;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12px;
+    -fx-pref-height: 32;
+}
+.text-field:focused, .combo-box:focused .text-field {
+    -fx-border-color: #1a6fc4;
+    -fx-effect: dropshadow(gaussian, rgba(26,111,196,0.2), 6, 0, 0, 0);
+}
+
+/* ─── Cards ─── */
+.info-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8d8e8;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,40,80,0.08), 8, 0, 0, 2);
+    -fx-padding: 16;
+}
+.stat-card-blue {
+    -fx-background-color: #1a6fc4;
+    -fx-background-radius: 4;
+    -fx-padding: 14;
+}
+.stat-card-green {
+    -fx-background-color: #1a8a4a;
+    -fx-background-radius: 4;
+    -fx-padding: 14;
+}
+.stat-card-red {
+    -fx-background-color: #c0392b;
+    -fx-background-radius: 4;
+    -fx-padding: 14;
+}
+.stat-card-orange {
+    -fx-background-color: #d4780a;
+    -fx-background-radius: 4;
+    -fx-padding: 14;
+}
+.stat-card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+}
+.stat-card-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255,255,255,0.85);
+}
+
+/* ─── Section title ─── */
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #003d7a;
+}
+
+/* ─── Status badges ─── */
+.badge-active {
+    -fx-background-color: #d4edda;
+    -fx-text-fill: #155724;
+    -fx-background-radius: 10;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+.badge-deceased {
+    -fx-background-color: #f8d7da;
+    -fx-text-fill: #721c24;
+    -fx-background-radius: 10;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+}
+.badge-inactive {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: #4a5568;
+    -fx-background-radius: 10;
+    -fx-padding: 2 8 2 8;
+    -fx-font-size: 11px;
+}
+
+/* ─── Messages ─── */
+.error-label {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.success-label {
+    -fx-text-fill: #1a8a4a;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.hint-label {
+    -fx-text-fill: #7a9ab8;
+    -fx-font-size: 11px;
+}
+
+/* ─── Status bar ─── */
+.status-bar {
+    -fx-background-color: #e8f0f8;
+    -fx-border-color: #c8d8e8;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 4 16 4 16;
+}
+.status-bar-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #5a7a9a;
+}
+
+/* ─── Separator ─── */
+.separator .line {
+    -fx-border-color: #d0dce8;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ─── TabPane (прихований — використовуємо sidebar навігацію) ─── */
+.tab-pane .tab-header-area { -fx-padding: 0; -fx-pref-height: 0; }
+.tab-pane .tab { -fx-pref-height: 0; -fx-padding: 0; }
+.tab-pane .tab-content-area {
+    -fx-background-color: #f0f4f8;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+/* ─── ScrollPane ─── */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

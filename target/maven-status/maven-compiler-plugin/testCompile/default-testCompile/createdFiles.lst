@@ -1,0 +1,5 @@
+com\organdonor\business\DonorValidatorTest.class
+com\organdonor\data\DonorRepositoryTest.class
+com\organdonor\business\AuthServiceTest.class
+com\organdonor\business\DonorServiceIntegrationTest.class
+com\organdonor\business\OrganServiceTest.class
